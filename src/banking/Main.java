@@ -30,6 +30,14 @@ public class Main {
         }
         
         int port = 8080;
+        String envPort = System.getenv("PORT");
+        if (envPort != null && !envPort.isEmpty()) {
+            try {
+                port = Integer.parseInt(envPort);
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid PORT env variable, defaulting to 8080");
+            }
+        }
         try {
             BankingHttpServer server = new BankingHttpServer(port, queueManager);
             server.start();
