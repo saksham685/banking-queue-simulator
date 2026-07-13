@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Trust — Banking Queue Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Theme Toggle -->
+  <button id="global-theme-toggle" class="theme-btn" title="Toggle theme">
+    <i data-lucide="moon" id="global-theme-icon"></i>
+  </button>
+
+  <!-- ============================================================
+       LOGIN SCREEN
+  ============================================================ -->
+  <div id="login-screen" class="login-root">
+
+    <!-- Decorative blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <!-- Left Panel -->
+    <div class="login-left">
+
+      <!-- Brand -->
+      <div class="brand">
+        <div class="brand-logo">
+          <i data-lucide="landmark"></i>
+        </div>
+        <div>
+          <h1 class="brand-name">APEX TRUST</h1>
+          <p class="brand-tagline">Enterprise Banking Suite</p>
+        </div>
+      </div>
+
+      <!-- Hero Text -->
+      <div class="hero-text">
+        <h2>Smart Queue Management<br>for Modern Banking</h2>
+        <p>Serve every customer faster with intelligent priority queuing, real-time analytics, and seamless counter operations.</p>
+      </div>
+
+      <!-- Feature Pills -->
+      <div class="feature-list">
+        <div class="feature-item">
+          <span class="feature-dot blue"></span>
+          <span>Real-time Queue Analytics</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-dot teal"></span>
+          <span>Priority VIP Management</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-dot green"></span>
+          <span>Multi-Counter Operations</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-dot purple"></span>
+          <span>Instant Token Generation</span>
+        </div>
+      </div>
+
+      <!-- Credentials Card -->
+      <div class="cred-card">
+        <div class="cred-card-header">
+          <i data-lucide="shield-check"></i>
+          <span>Test Credentials</span>
+        </div>
+        <table class="cred-table">
+          <thead>
+            <tr><th>Role</th><th>Username</th><th>Password</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="role-pill admin">Admin</span></td><td>admin</td><td>Admin@123</td></tr>
+            <tr><td><span class="role-pill manager">Manager</span></td><td>manager1</td><td>Manager@001</td></tr>
+            <tr><td><span class="role-pill teller">Teller</span></td><td>teller1</td><td>Teller@001</td></tr>
+            <tr><td><span class="role-pill guest">Guest</span></td><td>guest</td><td>Guest@2024</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <!-- Right Panel — Login Card -->
+    <div class="login-right">
+      <div class="login-card">
+
+        <div class="login-card-header">
+          <div class="login-logo">
+            <i data-lucide="landmark"></i>
+          </div>
+          <h3>Welcome back</h3>
+          <p>Sign in to your account</p>
+        </div>
+
+        <!-- Lockout Banner -->
+        <div id="lockout-banner" class="alert alert-danger hidden">
+          <i data-lucide="lock"></i>
+          <div>
+            <strong>Account Temporarily Locked</strong>
+            <span id="lockout-timer-text">Try again in 5:00</span>
+          </div>
+        </div>
+
+        <form id="login-form" autocomplete="off">
+
+          <!-- Username -->
+          <div class="field-group">
+            <label class="field-label" for="username">
+              <i data-lucide="user"></i> Username
+            </label>
+            <div class="field-wrap">
+              <input type="text" id="username" class="field-input"
+                     placeholder="Enter username" autocomplete="off">
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="field-group">
+            <label class="field-label" for="password">
+              <i data-lucide="lock"></i> Password
+            </label>
+            <div class="field-wrap">
+              <input type="password" id="password" class="field-input"
+                     placeholder="Enter password" autocomplete="off">
+              <button type="button" id="btn-toggle-pass" class="field-eye" tabindex="-1">
+                <i data-lucide="eye" id="eye-icon"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Attempt Warning -->
+          <div id="attempt-warning" class="alert alert-warn hidden">
+            <i data-lucide="alert-triangle"></i>
+            <span id="attempt-text">4 attempts remaining</span>
+          </div>
+
+          <!-- Error -->
+          <div id="login-error" class="alert alert-danger hidden">
+            <i data-lucide="alert-circle"></i>
+            <span id="error-text">Invalid credentials</span>
+          </div>
+
+          <button type="submit" id="btn-signin" class="btn btn-primary btn-full">
+            <i data-lucide="log-in"></i>
+            <span>Sign In Securely</span>
+          </button>
+
+          <div class="divider"><span>Quick Access</span></div>
+
+          <div class="quick-grid">
+            <button type="button" class="quick-btn" onclick="quickFill('admin','Admin@123')">
+              <i data-lucide="shield"></i> Admin
+            </button>
+            <button type="button" class="quick-btn" onclick="quickFill('teller1','Teller@001')">
+              <i data-lucide="user-circle"></i> Teller
+            </button>
+            <button type="button" class="quick-btn" onclick="quickFill('guest','Guest@2024')">
+              <i data-lucide="user"></i> Guest
+            </button>
+          </div>
+
+        </form>
+
+        <p class="login-footer-text">
+          <i data-lucide="shield" class="shield-icon"></i>
+          256-bit SSL Encrypted · Protected by ApexShield®
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============================================================
+       DASHBOARD
+  ============================================================ -->
+  <div id="dashboard-container" class="dash-root hidden">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo">
+          <i data-lucide="landmark"></i>
+        </div>
+        <div>
+          <div class="sidebar-brand-name">APEX TRUST</div>
+          <div class="sidebar-brand-sub">Operations</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-link active" data-tab="tab-overview">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-link" data-tab="tab-kiosk">
+          <i data-lucide="user-plus"></i>
+          <span>Customer Kiosk</span>
+        </button>
+        <button class="nav-link" data-tab="tab-search">
+          <i data-lucide="search"></i>
+          <span>Token Search</span>
+        </button>
+        <button class="nav-link" data-tab="tab-queues">
+          <i data-lucide="list-ordered"></i>
+          <span>Queue Management</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-avatar">
+            <i data-lucide="user"></i>
+          </div>
+          <div>
+            <div class="sidebar-user-name" id="dash-username">Admin</div>
+            <div class="sidebar-user-role" id="dash-role">Administrator</div>
+          </div>
+        </div>
+        <button id="btn-logout" class="logout-btn" title="Sign out">
+          <i data-lucide="log-out"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="dash-main">
+
+      <!-- Topbar -->
+      <header class="topbar">
+        <div>
+          <h1 class="topbar-title" id="page-title">Operations Dashboard</h1>
+          <p class="topbar-sub" id="page-subtitle">Real-time queue and counter management</p>
+        </div>
+        <div class="topbar-right">
+          <div class="clock-widget">
+            <i data-lucide="clock"></i>
+            <span id="current-time">12:00:00 PM</span>
+          </div>
+          <div class="status-badge">
+            <span class="status-dot"></span>
+            <span>Live</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- TAB: OVERVIEW -->
+      <section id="tab-overview" class="tab-panel active-panel">
+
+        <!-- Stat Cards -->
+        <div class="stat-grid">
+
+          <div class="stat-card accent-blue">
+            <div class="stat-icon">
+              <i data-lucide="users"></i>
+            </div>
+            <div class="stat-body">
+              <div class="stat-label">Total Waiting</div>
+              <div class="stat-value" id="stat-total">0</div>
+            </div>
+            <div class="stat-trend">
+              <i data-lucide="arrow-up-right"></i>
+            </div>
+          </div>
+
+          <div class="stat-card accent-gold">
+            <div class="stat-icon">
+              <i data-lucide="crown"></i>
+            </div>
+            <div class="stat-body">
+              <div class="stat-label">VIP Waiting</div>
+              <div class="stat-value" id="stat-vip">0</div>
+            </div>
+            <div class="stat-trend">
+              <i data-lucide="arrow-up-right"></i>
+            </div>
+          </div>
+
+          <div class="stat-card accent-teal">
+            <div class="stat-icon">
+              <i data-lucide="user-check"></i>
+            </div>
+            <div class="stat-body">
+              <div class="stat-label">Normal Queue</div>
+              <div class="stat-value" id="stat-normal">0</div>
+            </div>
+            <div class="stat-trend">
+              <i data-lucide="arrow-up-right"></i>
+            </div>
+          </div>
+
+          <div class="stat-card accent-green">
+            <div class="stat-icon">
+              <i data-lucide="check-circle-2"></i>
+            </div>
+            <div class="stat-body">
+              <div class="stat-label">Served Today</div>
+              <div class="stat-value" id="stat-served">0</div>
+            </div>
+            <div class="stat-trend">
+              <i data-lucide="trending-up"></i>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Queue Analytics Section -->
+        <div class="panel queue-analytics-panel">
+          <div class="panel-header" style="margin-bottom: 12px; padding-bottom: 8px;">
+            <div class="panel-icon teal" style="width: 32px; height: 32px; border-radius: 8px;">
+              <i data-lucide="bar-chart-3" style="width: 16px; height: 16px;"></i>
+            </div>
+            <div>
+              <h2 class="panel-title" style="font-size: .88rem;">Queue Performance & Occupancy</h2>
+              <p class="panel-sub" style="font-size: .72rem;">Live analytical metrics and bank counter efficiency logs</p>
+            </div>
+          </div>
+          <div class="analytics-grid">
+            <div class="analytics-card">
+              <div class="an-head">
+                <span class="an-lbl">Counter Occupancy</span>
+                <span class="an-val" id="an-occupancy-val">0%</span>
+              </div>
+              <div class="an-bar-bg">
+                <div class="an-bar-fill" id="an-occupancy-bar" style="width: 0%;"></div>
+              </div>
+            </div>
+            <div class="analytics-card">
+              <div class="an-head">
+                <span class="an-lbl">Average Wait Time</span>
+                <span class="an-val" id="an-wait-val">0 Mins</span>
+              </div>
+              <div class="an-bar-bg">
+                <div class="an-bar-fill accent-gold" id="an-wait-bar" style="width: 0%;"></div>
+              </div>
+            </div>
+            <div class="analytics-card">
+              <div class="an-head">
+                <span class="an-lbl">Counter Load Factor</span>
+                <span class="an-val" id="an-load-val">Low</span>
+              </div>
+              <div class="an-bar-bg">
+                <div class="an-bar-fill accent-green" id="an-load-bar" style="width: 15%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Teller Section -->
+        <div class="section-block">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Counter Operations</h2>
+              <p class="section-sub">Manage active tellers and serving customers</p>
+            </div>
+          </div>
+          <div class="teller-grid" id="tellers-container"></div>
+        </div>
+
+        <!-- Queue Columns -->
+        <div class="two-col">
+          <!-- VIP Queue -->
+          <div class="queue-panel vip-panel">
+            <div class="queue-panel-header">
+              <div class="queue-panel-title">
+                <div class="q-dot gold"></div>
+                <span>VIP Queue</span>
+              </div>
+              <div class="chip chip-gold" id="vip-count-badge">0 waiting</div>
+            </div>
+            <div class="queue-list" id="vip-queue-list">
+              <div class="empty-state">
+                <i data-lucide="inbox"></i>
+                <span>No VIP customers</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Normal Queue -->
+          <div class="queue-panel normal-panel">
+            <div class="queue-panel-header">
+              <div class="queue-panel-title">
+                <div class="q-dot blue"></div>
+                <span>Standard Queue</span>
+              </div>
+              <div class="chip chip-blue" id="normal-count-badge">0 waiting</div>
+            </div>
+            <div class="queue-list" id="normal-queue-list">
+              <div class="empty-state">
+                <i data-lucide="inbox"></i>
+                <span>No customers waiting</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- TAB: KIOSK -->
+      <section id="tab-kiosk" class="tab-panel">
+        <div class="two-col-wide">
+
+          <!-- Add Customer Form -->
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-icon blue">
+                <i data-lucide="user-plus"></i>
+              </div>
+              <div>
+                <h2 class="panel-title">Add Customer to Queue</h2>
+                <p class="panel-sub">Generate token and join the banking queue</p>
+              </div>
+            </div>
+
+            <form id="add-customer-form" class="form-body" autocomplete="off">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Customer Full Name</label>
+                  <input type="text" id="cust-name" class="form-input" placeholder="e.g. Rajesh Kumar" required>
+                </div>
+              </div>
+              <div class="form-row two">
+                <div class="form-group">
+                  <label class="form-label">Customer Type</label>
+                  <select id="cust-type" class="form-select">
+                    <option value="NORMAL">Standard</option>
+                    <option value="VIP">VIP Priority</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Service Required</label>
+                  <select id="cust-service" class="form-select">
+                    <option value="DEPOSIT">Cash / Cheque Deposit</option>
+                    <option value="WITHDRAWAL">Cash Withdrawal</option>
+                    <option value="LOAN_INQUIRY">Loan Inquiry</option>
+                    <option value="ACCOUNT_OPENING">Account Opening</option>
+                    <option value="OTHER">General Enquiry</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row" id="priority-group" style="display: none;">
+                <div class="form-group">
+                  <label class="form-label">Priority Weight <span class="form-hint">(VIP Priority: 1-3)</span></label>
+                  <input type="number" id="cust-priority" class="form-input" value="1" min="1" max="3">
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary">
+                <i data-lucide="plus-circle"></i>
+                <span>Add to Queue</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Token Receipt -->
+          <div class="panel receipt-panel">
+            <div class="panel-header">
+              <div class="panel-icon teal">
+                <i data-lucide="ticket"></i>
+              </div>
+              <div>
+                <h2 class="panel-title">Token Slip</h2>
+                <p class="panel-sub">Generated token receipt</p>
+              </div>
+            </div>
+            <div id="receipt-area" class="receipt-area">
+              <div class="receipt-placeholder">
+                <i data-lucide="printer" class="placeholder-icon"></i>
+                <h3>No Receipt Generated</h3>
+                <p>Add a customer to print the ticket token slip</p>
+              </div>
+
+              <!-- Actual Receipt Slip (Hidden by default) -->
+              <div id="receipt-content" class="receipt-slip hidden">
+                <div class="rs-bank">APEX TRUST</div>
+                <div class="rs-sub">Token Receipt Slip</div>
+                <div class="rs-hr"></div>
+                <div id="receipt-token" class="rs-token">T000</div>
+                <div id="receipt-type" class="rs-type chip chip-blue">Standard</div>
+                <div class="rs-hr"></div>
+                <div class="rs-row">
+                  <span>Customer Name:</span>
+                  <strong id="receipt-name">-</strong>
+                </div>
+                <div class="rs-row">
+                  <span>Service Type:</span>
+                  <strong id="receipt-service-display">-</strong>
+                </div>
+                <div class="rs-row">
+                  <span>Printed Time:</span>
+                  <strong id="receipt-time-display">-</strong>
+                </div>
+                <div class="rs-hr"></div>
+                <div class="rs-footer">
+                  Please wait for your token to be announced.<br>
+                  Thank you for banking with us.
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- TAB: SEARCH -->
+      <section id="tab-search" class="tab-panel">
+        <div class="panel" style="max-width:680px;margin:0 auto;">
+          <div class="panel-header">
+            <div class="panel-icon blue">
+              <i data-lucide="search"></i>
+            </div>
+            <div>
+              <h2 class="panel-title">Token Search</h2>
+              <p class="panel-sub">Find customer status by token number</p>
+            </div>
+          </div>
+          <div class="search-bar">
+            <input type="text" id="search-token-input" class="form-input" placeholder="Enter token number (e.g. V001, N103)">
+            <button id="btn-search-token" class="btn btn-primary" type="button">
+              <i data-lucide="search"></i> Search
+            </button>
+          </div>
+          <div id="search-result-container" class="search-result hidden"></div>
+        </div>
+      </section>
+
+      <!-- TAB: QUEUE MANAGEMENT -->
+      <section id="tab-queues" class="tab-panel">
+
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-icon blue">
+              <i data-lucide="list-ordered"></i>
+            </div>
+            <div>
+              <h2 class="panel-title">Active Queue Directory</h2>
+              <p class="panel-sub">All customers currently waiting — manage and remove as needed</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Token</th><th>Name</th><th>Type</th>
+                  <th>Service</th><th>Priority</th><th>Time</th><th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="queue-directory-body">
+                <tr><td colspan="7" class="table-empty">No customers in queue</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:14px">
+          <div class="panel-header">
+            <div class="panel-icon teal">
+              <i data-lucide="history"></i>
+            </div>
+            <div>
+              <h2 class="panel-title">Serving History</h2>
+              <p class="panel-sub">Recently processed customers this session</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Token</th><th>Name</th><th>Type</th>
+                  <th>Service</th><th>Status</th><th>Time</th>
+                </tr>
+              </thead>
+              <tbody id="history-directory-body">
+                <tr><td colspan="6" class="table-empty">No history yet</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Footer -->
+      <footer class="dash-footer">
+        © 2026 Apex Trust Bank Corp. · All rights reserved · Secure Banking Portal · v2.4.1
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden">
+    <i data-lucide="info" class="toast-icon"></i>
+    <span id="toast-message">Message</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
