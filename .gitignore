@@ -1,5 +1,6 @@
 # Compiled Java bytecode
 bin/
+*.class
 
 # IDE files
 .idea/
